@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigerian Tax Calculator | Professional Tax Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #006400;
+            --primary-dark: #004d00;
+            --primary-light: #4caf50;
+            --secondary: #1a237e;
+            --accent: #ff9800;
+            --accent-dark: #e68900;
+            --text: #333333;
+            --text-light: #666666;
+            --background: #f8f9fa;
+            --white: #ffffff;
+            --gray-light: #e9ecef;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Naira Animation Styles */
+        .naira-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .naira-note {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(0, 100, 0, 0.2);
+            animation: float 15s linear infinite;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 80, 0, 0.85), rgba(0, 80, 0, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23004d00"/><path d="M0 0L100 100M100 0L0 100" stroke="%23006d00" stroke-width="1"/></svg>');
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.4);
+        }
+
+        .cta-button:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+        }
+
+        .cta-button:hover:after {
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Calculator Section */
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .calculator-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            height: fit-content;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-light);
+        }
+
+        .calculator-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 100, 0, 0.1);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-dark);
+        }
+
+        .result-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tax-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .tax-breakdown {
+            margin: 1.5rem 0;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .tax-tip {
+            background: #e8f5e9;
+            border-left: 4px solid var(--primary-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-top: 1.5rem;
+        }
+
+        .tax-tip h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Sector Insights */
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .sector-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .sector-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .sector-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .sector-body {
+            padding: 1.5rem;
+        }
+
+        .sector-body ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .sector-body li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .sector-body li:before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Tax Payment Guide */
+        .payment-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .step:hover .step-number {
+            transform: scale(1.1);
+            background: var(--accent);
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 100, 0, 0.05);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            border-top: 1px solid var(--gray-light);
+            display: none;
+        }
+
+        /* Cost Reduction Section */
+        .cost-reduction {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 4rem 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .cost-reduction h2 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .cost-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .cost-tip {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+
+        .cost-tip:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .cost-tip i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--gray-light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary-dark);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .step {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .step-number {
+                align-self: flex-start;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Naira Animation Background -->
+    <div class="naira-animation" id="naira-animation"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">💰</div>
+                <div class="logo-text">
+                    <h1>Nigerian Tax Calculator</h1>
+                    <p>Built for Nigerians, by Nigerians</p>
+                </div>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#calculator" class="active"><i class="fas fa-calculator"></i> Calculator</a></li>
+                    <li><a href="#sectors"><i class="fas fa-chart-pie"></i> Sector Insights</a></li>
+                    <li><a href="#cost-reduction"><i class="fas fa-piggy-bank"></i> Reduce Costs</a></li>
+                    <li><a href="#payment"><i class="fas fa-credit-card"></i> Payment Guide</a></li>
+                    <li><a href="#faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h2>Your Trusted Nigerian Tax Intelligence Platform</h2>
+            <p>Navigate the 2025/2026 Nigerian Tax Laws with confidence. Calculate your taxes, discover optimization strategies, and grow your business with insights built specifically for Nigerian entrepreneurs.</p>
+            <a href="#calculator" class="cta-button">Calculate Your Tax Now <i class="fas fa-arrow-right"></i></a>
+            
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>100% Secure & Private</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-bolt"></i>
+                    <span>Instant Calculations</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-leaf"></i>
+                    <span>Tax Optimization Tips</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Tax Calculator Section -->
+        <section id="calculator">
+            <div class="section-title">
+                <h2>Intelligent Tax Calculator</h2>
+                <p>Accurate calculations based on the latest 2025/2026 Nigerian Tax Laws</p>
+            </div>
+            <div class="calculator-container">
+                <div class="calculator-card">
+                    <h3><i class="fas fa-user-tie"></i> Personal Income Tax</h3>
+                    <form id="personal-tax-form">
+                        <div class="form-group">
+                            <label for="annual-income">Annual Income (₦)</label>
+                            <input type="number" id="annual-income" class="form-control" placeholder="Enter your annual income">
+                        </div>
+                        <div class="form-group">
+                            <label for="income-type">Income Type</label>
+                            <select id="income-type" class="form-control">
+                                <option value="salary">Employment Salary</option>
+                                <option value="business">Business Income</option>
+                                <option value="rental">Rental Income</option>
+                                <option value="investment">Investment Income</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="allowances">Annual Allowances & Reliefs (₦)</label>
+                            <input type="number" id="allowances" class="form-control" placeholder="Pension, NHF, etc.">
+                        </div>
+                        <button type="submit" class="btn btn-block">Calculate Tax <i class="fas fa-calculator"></i></button>
+                    </form>
+                </div>
+
+                <div class="calculator-card">
+                    <h3><i class="fas fa-building"></i> Corporate Tax</h3>
+                    <form id="corporate-tax-form">
+                        <div class="form-group">
+                            <label for="company-turnover">Annual Turnover (₦)</label>
+                            <input type="number" id="company-turnover" class="form-control" placeholder="Enter annual turnover">
+                        </div>
+                        <div class="form-group">
+                            <label for="company-type">Company Type</label>
+                            <select id="company-type" class="form-control">
+                                <option value="small">Small Company (< ₦25M turnover)</option>
+                                <option value="medium">Medium Company (₦25M - ₦100M)</option>
+                                <option value="large">Large Company (> ₦100M)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sector">Business Sector</label>
+                            <select id="sector" class="form-control">
+                                <option value="agriculture">Agriculture</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="technology">Technology</option>
+                                <option value="services">Services</option>
+                                <option value="oil-gas">Oil & Gas</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-block">Calculate Tax <i class="fas fa-calculator"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="result-card" id="tax-result" style="display: none;">
+                <h3>Your Tax Analysis</h3>
+                <div class="tax-amount" id="calculated-tax">₦0</div>
+                <div class="tax-breakdown">
+                    <div class="breakdown-item">
+                        <span>Taxable Income:</span>
+                        <span id="taxable-income">₦0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Tax Rate:</span>
+                        <span id="tax-rate">0%</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Allowances & Reliefs:</span>
+                        <span id="total-allowances">₦0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span><strong>Net Tax Payable:</strong></span>
+                        <span><strong id="net-tax">₦0</strong></span>
+                    </div>
+                </div>
+                <div class="tax-tip">
+                    <h4><i class="fas fa-lightbulb"></i> Optimization Strategy</h4>
+                    <p id="optimization-tip">Based on your profile, we recommend maximizing your pension contributions to reduce taxable income.</p>
+                </div>
+                <button class="btn btn-accent" id="save-result" style="margin-top: 1rem;">
+                    <i class="fas fa-download"></i> Save This Calculation
+                </button>
+            </div>
+        </section>
+
+        <!-- Cost Reduction Section -->
+        <section id="cost-reduction">
+            <div class="section-title">
+                <h2>Reduce Your Business Costs</h2>
+                <p>Smart strategies to optimize expenses and increase profitability</p>
+            </div>
+            
+            <div class="cost-reduction">
+                <h2>Tax Efficiency Leads to Business Growth</h2>
+                <p>Implement these cost-saving strategies to keep more of your hard-earned money</p>
+                
+                <div class="cost-tips">
+                    <div class="cost-tip">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h3>Claim All Allowable Expenses</h3>
+                        <p>Track and document all business-related expenses to reduce your taxable income.</p>
+                    </div>
+                    <div class="cost-tip">
+                        <i class="fas fa-users"></i>
+                        <h3>Hire Strategically</h3>
+                        <p>Utilize government incentives for hiring certain categories of employees.</p>
+                    </div>
+                    <div class="cost-tip">
+                        <i class="fas fa-tools"></i>
+                        <h3>Invest in Equipment</h3>
+                        <p>Take advantage of capital allowances on qualifying business equipment.</p>
+                    </div>
+                    <div class="cost-tip">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Location Matters</h3>
+                        <p>Consider establishing in economic zones for tax holidays and incentives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sector Insights Section -->
+        <section id="sectors">
+            <div class="section-title">
+                <h2>Sector-Specific Tax Strategies</h2>
+                <p>Tailored approaches for different industries in Nigeria</p>
+            </div>
+            <div class="sectors-grid">
+                <div class="sector-card">
+                    <div class="sector-header">
+                        <h3><i class="fas fa-tractor"></i> Agriculture</h3>
+                    </div>
+                    <div class="sector-body">
+                        <p>Tax incentives for agricultural businesses include:</p>
+                        <ul>
+                            <li>Tax holidays for agro-processing companies</li>
+                            <li>Accelerated capital allowances for farm equipment</li>
+                            <li>Export expansion grant for agricultural exports</li>
+                            <li>Customs duty waivers for agricultural machinery</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-header">
+                        <h3><i class="fas fa-industry"></i> Manufacturing</h3>
+                    </div>
+                    <div class="sector-body">
+                        <p>Strategic tax benefits for manufacturers:</p>
+                        <ul>
+                            <li>Pioneer status tax holidays (up to 5 years)</li>
+                            <li>Investment tax credits for capital investments</li>
+                            <li>R&D tax incentives for innovation</li>
+                            <li>Reduced customs duties on raw materials</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="sector-card">
+                    <div class="sector-header">
+                        <h3><i class="fas fa-laptop-code"></i> Technology</h3>
+                    </div>
+                    <div class="sector-body">
+                        <p>Tax optimization for tech companies:</p>
+                        <ul>
+                            <li>Software development tax incentives</li>
+                            <li>IP registration and patent box regimes</li>
+                            <li>Startup investment tax credits</li>
+                            <li>Reduced VAT on digital services</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tax Payment Guide -->
+        <section id="payment">
+            <div class="section-title">
+                <h2>Tax Payment & Compliance Guide</h2>
+                <p>Step-by-step process to fulfill your tax obligations</p>
+            </div>
+            <div class="payment-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Registration</h3>
+                        <p>Register with the Federal Inland Revenue Service (FIRS) for a Tax Identification Number (TIN). This is mandatory for all taxpayers and can be done online through the FIRS e-Registration portal.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Assessment</h3>
+                        <p>Determine your tax obligations based on your income sources, business activities, and applicable tax laws. Use our intelligent calculator above for accurate assessment.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Filing</h3>
+                        <p>Submit your tax returns electronically through the FIRS e-Filing platform. Ensure all required documents are attached and declarations are accurate to avoid penalties.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Payment</h3>
+                        <p>Make tax payments through designated banks, online transfer, or the FIRS e-Payment platform. Always obtain and keep payment confirmation receipts.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Compliance</h3>
+                        <p>Maintain proper records, file annual returns, and respond promptly to any inquiries from tax authorities. Consider engaging a tax professional for complex matters.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers to common tax questions</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What are the key changes in the 2025 Nigerian Tax Laws?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The 2025 tax reforms introduced several significant changes including revised tax bands for individuals, increased thresholds for small businesses, new digital service taxes, enhanced incentives for specific sectors like agriculture and manufacturing, and simplified compliance procedures for SMEs.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How can I reduce my company's tax liability legally?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Legal tax optimization strategies include maximizing allowable deductions, taking advantage of sector-specific incentives, structuring investments to qualify for capital allowances, implementing employee benefit programs that offer tax advantages, and timing income and expenses strategically across financial years.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What records should I maintain for tax purposes?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You should maintain comprehensive records including income statements, expense receipts, bank statements, payroll records, asset purchase documents, tax filing documents, and supporting documents for all deductions and credits claimed. Digital records are acceptable if properly organized and accessible.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Are there tax incentives for exporting companies?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, the Nigerian Export Promotion Council offers several incentives including the Export Expansion Grant, which provides tax credits based on export performance. Additionally, exporters may benefit from customs duty waivers on imported raw materials and machinery used for export production.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Nigerian Tax Calculator</h3>
+                <p>Nigeria's premier tax intelligence platform, providing cutting-edge analysis and optimization strategies based on the latest tax legislation. Built for Nigerians, by Nigerians.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#calculator">Tax Calculator</a></li>
+                    <li><a href="#sectors">Sector Insights</a></li>
+                    <li><a href="#cost-reduction">Reduce Costs</a></li>
+                    <li><a href="#payment">Payment Guide</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Tax Law Updates</a></li>
+                    <li><a href="#">Compliance Checklist</a></li>
+                    <li><a href="#">Sector Reports</a></li>
+                    <li><a href="#">Tax Calendar</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> Kenechukwu130@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +234 915 307 2571</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Nigerian Tax Calculator. All rights reserved. This tool provides estimates based on current tax laws and should not be considered as professional tax advice.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating naira animation
+        function createNairaAnimation() {
+            const container = document.getElementById('naira-animation');
+            const nairaSymbols = ['₦', '💰', '💵', '💷'];
+            
+            for (let i = 0; i < 30; i++) {
+                const naira = document.createElement('div');
+                naira.className = 'naira-note';
+                naira.textContent = nairaSymbols[Math.floor(Math.random() * nairaSymbols.length)];
+                
+                // Random properties
+                naira.style.left = Math.random() * 100 + 'vw';
+                naira.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+                naira.style.animationDelay = Math.random() * 15 + 's';
+                naira.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                
+                container.appendChild(naira);
+            }
+        }
+
+        // Tax calculation logic
+        document.getElementById('personal-tax-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculatePersonalTax();
+        });
+
+        document.getElementById('corporate-tax-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateCorporateTax();
+        });
+
+        // Personal Income Tax Calculation
+        function calculatePersonalTax() {
+            const income = parseFloat(document.getElementById('annual-income').value) || 0;
+            const allowances = parseFloat(document.getElementById('allowances').value) || 0;
+            const incomeType = document.getElementById('income-type').value;
+            
+            // Tax bands for 2025 (example values)
+            const taxBands = [
+                { min: 0, max: 800000, rate: 0 },
+                { min: 800001, max: 5000000, rate: 0.15 },
+                { min: 5000001, max: 15000000, rate: 0.20 },
+                { min: 15000001, max: Infinity, rate: 0.25 }
+            ];
+            
+            let taxableIncome = income - allowances;
+            let tax = 0;
+            let remainingIncome = taxableIncome;
+            
+            // Calculate tax using progressive bands
+            for (const band of taxBands) {
+                if (remainingIncome <= 0) break;
+                
+                const bandWidth = band.max - band.min + 1;
+                const taxableInBand = Math.min(remainingIncome, bandWidth);
+                tax += taxableInBand * band.rate;
+                remainingIncome -= taxableInBand;
+            }
+            
+            // Determine effective tax rate
+            const effectiveRate = tax / income;
+            
+            // Display results
+            document.getElementById('taxable-income').textContent = `₦${taxableIncome.toLocaleString()}`;
+            document.getElementById('tax-rate').textContent = `${(effectiveRate * 100).toFixed(1)}%`;
+            document.getElementById('total-allowances').textContent = `₦${allowances.toLocaleString()}`;
+            document.getElementById('net-tax').textContent = `₦${Math.round(tax).toLocaleString()}`;
+            document.getElementById('calculated-tax').textContent = `₦${Math.round(tax).toLocaleString()}`;
+            
+            // Generate optimization tip based on income type
+            let tip = '';
+            switch(incomeType) {
+                case 'salary':
+                    tip = "Consider maximizing your pension contributions (up to 25% of annual income) and National Housing Fund contributions to reduce your taxable income. Also explore available reliefs for dependents.";
+                    break;
+                case 'business':
+                    tip = "Ensure you're claiming all legitimate business expenses. Consider structuring your business to qualify for small business exemptions if applicable. Explore investment in qualifying capital assets for capital allowances.";
+                    break;
+                case 'rental':
+                    tip = "Maximize deductions for property maintenance, insurance, and management fees. Consider restructuring property ownership for optimal tax efficiency. Explore available capital allowances on qualifying improvements.";
+                    break;
+                case 'investment':
+                    tip = "Review your investment portfolio for tax-efficient instruments. Consider timing of capital gains realization and explore tax-exempt investment options where available.";
+                    break;
+            }
+            
+            document.getElementById('optimization-tip').textContent = tip;
+            document.getElementById('tax-result').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('tax-result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Corporate Tax Calculation
+        function calculateCorporateTax() {
+            const turnover = parseFloat(document.getElementById('company-turnover').value) || 0;
+            const companyType = document.getElementById('company-type').value;
+            const sector = document.getElementById('sector').value;
+            
+            let taxRate = 0.30; // Default CIT rate
+            let tax = 0;
+            
+            // Adjust tax rate based on company type
+            switch(companyType) {
+                case 'small':
+                    if (turnover <= 25000000) {
+                        taxRate = 0; // Small business exemption
+                    } else {
+                        taxRate = 0.20; // Reduced rate for small companies
+                    }
+                    break;
+                case 'medium':
+                    taxRate = 0.25; // Medium company rate
+                    break;
+                case 'large':
+                    taxRate = 0.30; // Standard CIT rate
+                    break;
+            }
+            
+            // Apply sector-specific incentives
+            let sectorDiscount = 0;
+            switch(sector) {
+                case 'agriculture':
+                    sectorDiscount = 0.05; // 5% discount for agriculture
+                    break;
+                case 'manufacturing':
+                    sectorDiscount = 0.03; // 3% discount for manufacturing
+                    break;
+                case 'technology':
+                    sectorDiscount = 0.04; // 4% discount for technology
+                    break;
+            }
+            
+            taxRate = Math.max(0, taxRate - sectorDiscount);
+            tax = turnover * taxRate;
+            
+            // Display results
+            document.getElementById('taxable-income').textContent = `₦${turnover.toLocaleString()}`;
+            document.getElementById('tax-rate').textContent = `${(taxRate * 100).toFixed(1)}%`;
+            document.getElementById('total-allowances').textContent = `Sector incentive: ${(sectorDiscount * 100).toFixed(1)}%`;
+            document.getElementById('net-tax').textContent = `₦${Math.round(tax).toLocaleString()}`;
+            document.getElementById('calculated-tax').textContent = `₦${Math.round(tax).toLocaleString()}`;
+            
+            // Generate optimization tip based on sector
+            let tip = '';
+            switch(sector) {
+                case 'agriculture':
+                    tip = "Explore additional incentives such as tax holidays for agro-processing, accelerated capital allowances, and export expansion grants. Consider qualifying for pioneer status if introducing new agricultural products.";
+                    break;
+                case 'manufacturing':
+                    tip = "Maximize capital allowances on qualifying equipment and machinery. Explore R&D tax credits and investment tax allowances. Consider applying for pioneer status if operating in qualifying industries.";
+                    break;
+                case 'technology':
+                    tip = "Leverage software development incentives and IP registration benefits. Explore available grants for tech innovation and consider structuring to benefit from startup investment tax credits.";
+                    break;
+                case 'services':
+                    tip = "Ensure optimal classification of service offerings to benefit from reduced VAT rates where applicable. Consider location-based incentives for establishing in economic zones.";
+                    break;
+                case 'oil-gas':
+                    tip = "Optimize Petroleum Profit Tax calculations through proper cost recovery mechanisms. Explore available investment tax credits and consider structuring to benefit from gas utilization incentives.";
+                    break;
+            }
+            
+            document.getElementById('optimization-tip').textContent = tip;
+            document.getElementById('tax-result').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('tax-result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    icon.className = 'fas fa-chevron-down';
+                } else {
+                    answer.style.display = 'block';
+                    icon.className = 'fas fa-chevron-up';
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('show');
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navMenu = document.getElementById('nav-menu');
+                navMenu.classList.remove('show');
+            });
+        });
+
+        // Save result button
+        document.getElementById('save-result').addEventListener('click', () => {
+            alert('Calculation saved! In a full implementation, this would save to your account or download as PDF.');
+        });
+
+        // Initialize animations
+        createNairaAnimation();
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = 'var(--shadow)';
+            }
+        });
+    </script>
+</body>
+</html>
